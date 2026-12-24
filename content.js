@@ -14,9 +14,9 @@ const MENU = ['Home', 'Projects', 'Tools', 'Demo', 'Contact', 'Work'];
    tools, year: shown on the "View more" page.
    image: a picture file in this folder, such as 'shop.jpg'. link: the full web address. */
 const MY_PROJECTS = [
-  { name: 'Project one', kind: '', about: 'Name, picture and link to come', tools: 'Tools used', year: 'Year', image: '', link: '' },
-  { name: 'Project two', kind: '', about: 'Name, picture and link to come', tools: 'Tools used', year: 'Year', image: '', link: '' },
-  { name: 'Project three', kind: '', about: 'Name, picture and link to come', tools: 'Tools used', year: 'Year', image: '', link: '' }
+  { name: 'Sodam Pastry', kind: 'Client work', about: 'Website for a home-based pastry', tools: 'HTML, CSS, TypeScript', year: '2026', image: 'sodam-pastry-project.png', link: 'https://sodampastry.vercel.app' },
+  { name: 'Elbahdja Jewels', kind: 'Demo', about: 'A full shop of elbahdja', tools: 'Node.js, React, TypeScript', year: '2026', image: 'el-bahdja.jpg', link: 'https//elbahdja-jewels.vercel.app' },
+  { name: 'Churros Setif', kind: 'Demo', about: 'Menu for Churros', tools: 'Node.js, React, TypeScript', year: '2026', image: 'churros-setif.jpg', link: 'https://churros-setif.vercel.app' }
 ];
 
 /* Contact. These also fill the footer. Leave the quotes empty to hide a line. */

@@ -22,6 +22,7 @@ The fonts (Macondo, Reem Kufi, Caudex, GFS Neohellenic) load from Google Fonts, 
 - `star.js`: everything drawn on canvas. `GROUND` = background per section, `TILES` = star colours per section, `MENU_RED` = menu colour. `drawStar`, `drawGround` (colour change), `drawMenu`.
 - `main.js`: scroll, menu, input and timing. `WIDE` and `TALL` hold the star's position and shape per section, for computers and phones.
 - `icon.svg`: the "Z" in the browser tab. `icon.png` is the same logo for phone home screens.
+- `zineddine-guedj-preview.jpg`: the picture shown when the link is shared. Its tags are in the head of `index.html`; the description there repeats `ME.bio`.
 
 ## How it works
 - The stage is fixed; `#track` only gives the page its scroll length. Scroll position becomes a number from 0 to 5, one per section.
@@ -36,6 +37,7 @@ The fonts (Macondo, Reem Kufi, Caudex, GFS Neohellenic) load from Google Fonts, 
 - `MY_PROJECTS` in `content.js`: the three are placeholders. Any number works: the first three show in the Projects section, all of them on the all-projects page.
 - Last section: `PROJECTS` in `content.js` holds three kinds of work (Brand, Shop, App), still samples.
 - French and Arabic versions: the site is in English only.
+- `og:image` in `index.html`: needs the full web address once the site is online.
 
 ## After a change
 Check a computer size (1440x900) and a phone size (390x844): all six sections, the all-projects page, the menu opening, hovering and choosing.

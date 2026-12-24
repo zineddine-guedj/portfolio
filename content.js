@@ -14,7 +14,7 @@ const MENU = ['Home', 'Projects', 'Tools', 'Demo', 'Contact', 'Work'];
    tools, year: shown on the "View more" page.
    image: a picture file in this folder, such as 'shop.jpg'. link: the full web address. */
 const MY_PROJECTS = [
-  { name: 'Project one', kind: '', about: 'Name, picture and link to come', tools: 'Tools used', year: 'Year', image: '', link: '' },
+  { name: 'Sodam pastry', kind: '', about: 'Name, picture and link to come', tools: 'Tools used', year: 'Year', image: '', link: '' },
   { name: 'Project two', kind: '', about: 'Name, picture and link to come', tools: 'Tools used', year: 'Year', image: '', link: '' },
   { name: 'Project three', kind: '', about: 'Name, picture and link to come', tools: 'Tools used', year: 'Year', image: '', link: '' }
 ];

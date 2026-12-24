@@ -21,6 +21,7 @@ The fonts (Macondo, Reem Kufi, Caudex, GFS Neohellenic) load from Google Fonts, 
 - `styles.css`: layout, type and the phone layout (`max-aspect-ratio: 9/10`).
 - `star.js`: everything drawn on canvas. `GROUND` = background per section, `TILES` = star colours per section, `MENU_RED` = menu colour. `drawStar`, `drawGround` (colour change), `drawMenu`.
 - `main.js`: scroll, menu, input and timing. `WIDE` and `TALL` hold the star's position and shape per section, for computers and phones.
+- `icon.svg`: the "Z" in the browser tab. `icon.png` is the same logo for phone home screens.
 
 ## How it works
 - The stage is fixed; `#track` only gives the page its scroll length. Scroll position becomes a number from 0 to 5, one per section.

@@ -1,6 +1,6 @@
 /* Clay is the home colour. Scenes 1, 2 and 4 have their own ground, painted by star.js (GROUND). */
 :root{--bg:#a33a1d;--deep:#7c2611;--ink:#fbecd0;--metal:#ffd98c;--accent:#17110f;--small:#ffe2a6;
-  --display:'Macondo',serif;--arabic:'Reem Kufi',sans-serif;--greek:'Caudex',serif}
+  --display:'Macondo',serif;--arabic:'Reem Kufi',sans-serif;--tifinagh:'Noto Sans Tifinagh',sans-serif}
 .s1{--deep:#0a3f3b}
 .s4,.stage[data-near="4"] .ticks{--ink:#1c120d;--metal:#7c2611;--small:#6b1f0c}
 
@@ -15,7 +15,7 @@ body{color:var(--ink);font:16px/1.35 'GFS Neohellenic','Helvetica Neue',sans-ser
 .item{will-change:transform,opacity}
 .s[data-on]{pointer-events:auto}
 h1,h2{font-family:var(--display);font-weight:400}
-[lang=ar]{font-family:var(--arabic)}[lang=el]{font-family:var(--greek)}
+[lang=ar]{font-family:var(--arabic)}[lang=ber-Tfng]{font-family:var(--tifinagh)}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--metal)}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--metal);outline-offset:4px}
@@ -123,7 +123,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cols b{display:block;font:calc(2.5*var(--u))/1.2 var(--display)}
 .tri{display:flex;align-items:center;justify-content:space-between;font-size:calc(7.4*var(--u));line-height:1.3;white-space:nowrap}
 .tri i{width:.13em;aspect-ratio:1;background:var(--accent);rotate:45deg}
-.tri [lang=el]{font-size:.92em}
+.tri [lang=ber-Tfng]{font-size:.7em}
 footer{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--pad);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;font-size:16px;white-space:nowrap}
 footer a{justify-self:start}footer a:last-child{justify-self:end}
 footer .mark{color:var(--metal)}footer [hidden]{display:inline;visibility:hidden}

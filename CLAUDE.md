@@ -13,7 +13,7 @@ Product facts (audience, offer, languages, what the site may claim) are in [PROD
 
 ## Run it
 Open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit http://localhost:8000.
-The fonts (Macondo, Reem Kufi, Caudex, GFS Neohellenic) load from Google Fonts, so they need internet.
+The fonts (Macondo, Reem Kufi, Noto Sans Tifinagh, GFS Neohellenic) load from Google Fonts, so they need internet.
 
 ## Files
 - `content.js`: the words. `ME` (name, bio, facts), `MENU`, `MY_PROJECTS`, `CONTACT` (also fills the footer), `SKILLS`, `LAYERS`, and `PROJECTS` (last section).

@@ -53,4 +53,4 @@ const SKILLS = {
 const LAYERS = [['Structure', 'HTML'], ['Style', 'CSS'], ['Motion', 'JavaScript']];
 
 /* The last scene */
-const PROJECTS = ['Brand', 'Shop', 'App'];
+const PROJECTS = ['Brand', 'Shop', 'Service'];

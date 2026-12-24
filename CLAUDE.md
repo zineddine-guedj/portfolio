@@ -35,7 +35,6 @@ The fonts (Macondo, Reem Kufi, Caudex, GFS Neohellenic) load from Google Fonts, 
 
 ## Still to do
 - `MY_PROJECTS` in `content.js`: the three are placeholders. Any number works: the first three show in the Projects section, all of them on the all-projects page.
-- Last section: `PROJECTS` in `content.js` holds three kinds of work (Brand, Shop, App), still samples.
 - French and Arabic versions: the site is in English only.
 - `og:image` in `index.html`: needs the full web address once the site is online.
 

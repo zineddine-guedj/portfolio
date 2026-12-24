@@ -1,0 +1,55 @@
+/* All the words on the page. Change them here and nothing else needs to move. */
+const ME = {
+  first: 'Zineddine', last: 'Guedj', arabic: 'زين الدين',
+  bio: "Hi, I'm Zineddine. I turn businesses into designs worth looking at, the way the old artists did.",
+  facts: [['Work', 'Developer'], ['Age', '19'], ['From', 'Sétif'], ['School', 'ENSIA, Algiers']]
+};
+
+/* The menu, one word per section */
+const MENU = ['Home', 'Projects', 'Tools', 'Demo', 'Contact', 'Work'];
+
+/* Your projects, in the order they appear. Copy a line to add one, delete a line to remove one.
+   Up to three show at once; with more, visitors slide sideways.
+   kind: 'Client work', 'Personal project' or 'School project', or '' to show nothing.
+   image: a picture file in this folder, such as 'shop.jpg'. link: the full web address. */
+const MY_PROJECTS = [
+  { name: 'Project one', kind: '', about: 'Name, picture and link to come', image: '', link: '' },
+  { name: 'Project two', kind: '', about: 'Name, picture and link to come', image: '', link: '' },
+  { name: 'Project three', kind: '', about: 'Name, picture and link to come', image: '', link: '' }
+];
+
+/* Contact. These also fill the footer. Leave the quotes empty to hide a line. */
+const CONTACT = {
+  email: 'zineddine.guedj@gmail.com',
+  whatsapp: '213697053397', // number with country code, digits only
+  instagram: 'zuincy', // user name without @
+  github: 'zineddine-guedj' // user name
+};
+
+/* name, a line that says "Zineddine" in that language or tool, what it does */
+const SKILLS = {
+  left: [
+    ['HTML', '<h1>Zineddine</h1>', 'gives a page its structure'],
+    ['CSS', '.zineddine { color: gold }', 'gives it colour, type and layout'],
+    ['JavaScript', 'console.log("Zineddine")', 'makes it move and answer'],
+    ['TypeScript', 'const me: string = "Zineddine"', 'catches mistakes before you do'],
+    ['Tailwind CSS', '<h1 class="text-amber-400">', 'styles straight in the markup'],
+    ['React', '<Zineddine />', 'builds a page from parts']],
+  right: [
+    ['Figma', 'Frame / Zineddine', 'is where a design starts'],
+    ['PHP', 'echo "Zineddine";', 'builds pages on the server'],
+    ['Python', 'print("Zineddine")', 'handles data, scripts and AI'],
+    ['C++', 'std::cout << "Zineddine";', 'goes close to the machine'],
+    ['Oracle', "SELECT 'Zineddine' FROM dual;", 'keeps the data in order'],
+    ['Linux', '/home/zineddine', 'runs underneath it all']],
+  row: [
+    ['Bash', 'echo "Zineddine"', 'automates the dull parts'],
+    ['Git', 'git commit -m "Zineddine"', 'remembers every version'],
+    ['GitHub', 'gh repo create zineddine', 'is where the code lives'],
+    ['Claude Code', 'claude "Hi, I am Zineddine"', 'is a second pair of hands']]
+};
+
+const LAYERS = [['Structure', 'HTML'], ['Style', 'CSS'], ['Motion', 'JavaScript']];
+
+/* The last scene */
+const PROJECTS = ['Brand', 'Shop', 'App'];

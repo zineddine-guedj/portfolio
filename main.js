@@ -81,7 +81,7 @@ let aim = 0, aimed = false;
 {
   const C = CONTACT, rows = [
     ['Email', C.email, 'mailto:' + C.email, C.email], ['WhatsApp', C.whatsapp, 'https://wa.me/' + C.whatsapp, '+' + C.whatsapp],
-    ['Instagram', C.instagram, 'https://ig.me/m/' + C.instagram, 'Message me on Insta'], ['GitHub', C.github, 'https://github.com/' + C.github, C.github]].filter(r => r[1]);
+    ['Instagram', C.instagram, 'https://instagram.com/' + C.instagram, 'Message me on Insta'], ['GitHub', C.github, 'https://github.com/' + C.github, C.github]].filter(r => r[1]);
   $('#contact').append(...rows.map(([n, , href, text], i) => {
     const li = el('li'), a = el('a', n, { href, target: '_blank', rel: 'noopener' });
     li.append(a, el('small', text));

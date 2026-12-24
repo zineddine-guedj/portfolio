@@ -38,20 +38,45 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .br{position:absolute;right:var(--pad);bottom:var(--pad);display:flex;gap:clamp(14px,2vw,30px);font-size:17px;line-height:1.2}.br dt{color:var(--small)}.br dd{margin:0}
 
 /* 1 projects */
-.projects{position:absolute;left:var(--pad);right:calc(var(--pad) + 20px);bottom:var(--pad);--g:clamp(14px,2.4vw,38px);display:grid;grid-template-columns:repeat(var(--n,3),calc((100% - 2*var(--g))/3));justify-content:center;gap:var(--g)}
-.projects.many{left:calc(var(--pad) - 12px);right:calc(var(--pad) + 8px);bottom:calc(var(--pad) + 22px);padding:12px;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 2*var(--g))/3);justify-content:start;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 12px;scrollbar-width:none;touch-action:pan-x pinch-zoom}
-.many .project{scroll-snap-align:start}
-.more{position:absolute;left:50%;bottom:calc(var(--pad) - 22px);translate:-50% 0;display:flex;gap:20px}
-.more button{display:grid;place-items:center;width:56px;height:44px;transition:opacity .2s,color .2s}.more button:hover{color:var(--metal)}.more button:disabled{opacity:.35;cursor:default;color:inherit}
-.more svg{width:32px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+.projects{position:absolute;left:var(--pad);right:calc(var(--pad) + 20px);bottom:calc(var(--pad) + 50px);--g:clamp(14px,2.4vw,38px);display:grid;grid-template-columns:repeat(var(--n,3),calc((100% - 2*var(--g))/3));justify-content:center;gap:var(--g)}
 .project{display:block;text-decoration:none}
-.pic{position:relative;display:block;height:26vh;overflow:hidden;background:var(--deep);border:1px solid var(--metal);border-radius:50% 50% 0 0/38% 38% 0 0;outline:1px solid color-mix(in srgb,var(--metal) 55%,transparent);outline-offset:5px;transition:outline-offset .3s}
+.pic{position:relative;display:block;height:23vh;overflow:hidden;background:var(--deep);border:1px solid var(--metal);border-radius:50% 50% 0 0/38% 38% 0 0;outline:1px solid color-mix(in srgb,var(--metal) 55%,transparent);outline-offset:5px;transition:outline-offset .3s}
 .project:hover .pic{outline-offset:9px}
 .pic svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--metal);stroke-width:.35;opacity:.75}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .pic i{position:absolute;inset:0;display:grid;place-items:center;font:normal calc(11*var(--u))/1 var(--arabic);color:var(--ink)}
 .txt{display:block;margin-top:16px}.txt small{display:block;font-size:inherit;color:var(--small)}.txt b{display:block;font:clamp(20px,2.2vw,34px)/1.15 var(--display)}
 
+
+.more{position:absolute;left:var(--pad);right:calc(var(--pad) + 20px);bottom:calc(var(--pad) - 18px);display:flex;align-items:center;gap:22px}
+.more::before,.more::after{content:"";flex:1;height:1px;background:var(--metal);opacity:.5}
+.more a{display:flex;align-items:center;gap:12px;min-height:48px;font:clamp(21px,2vw,30px)/1 var(--display);text-decoration:none;transition:color .3s}
+.more svg{width:24px;height:24px;color:var(--metal);transition:rotate .9s cubic-bezier(.2,.9,.25,1)}
+.more a:hover{color:var(--metal)}.more a:hover svg{rotate:180deg}
+
+/* all projects */
+.s6,.stage[data-near="6"] .ticks{--ink:#1c120d;--metal:#a33a1d;--small:#7c2611;--deep:#a33a1d}
+.stage[data-near="6"] .ticks{visibility:hidden}
+.back{position:absolute;z-index:1;left:calc(var(--pad) - 8px);top:calc(var(--pad) - 14px);display:flex;align-items:center;gap:12px;min-height:56px;padding:0 8px;font:24px/1 var(--display)}
+.back i{width:30px;height:2.5px;background:currentColor;position:relative;transition:width .5s cubic-bezier(.2,.9,.25,1)}
+.back i::before{content:"";position:absolute;left:0;top:-4px;width:8px;height:8px;border:solid currentColor;border-width:0 0 2.5px 2.5px;rotate:45deg}
+.back:hover i{width:42px}
+.scroll{position:absolute;inset:calc(var(--pad) + 40px) 0 0;padding:26px 0 12vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;mask-image:linear-gradient(transparent,#000 26px);touch-action:pan-y pinch-zoom}
+.scroll::-webkit-scrollbar{display:none}
+.listhead{padding:0 var(--pad);font-size:min(11vh,7.6vw);line-height:1.1;outline:0}
+.rows{list-style:none;padding:0;margin:3.4vh 0 0 var(--pad);width:55vw}
+.row6{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 28px;padding:2.3vh 0;border-top:1px solid color-mix(in srgb,var(--ink) 26%,transparent);text-decoration:none}
+.rows li:last-child .row6{border-bottom:1px solid color-mix(in srgb,var(--ink) 26%,transparent)}
+.row6 b{font:min(6.4vh,4.2vw)/1.15 var(--display);transition:translate .6s cubic-bezier(.2,.9,.25,1)}
+.row6 .mk{position:absolute;left:0;top:calc(2.3vh + min(3.7vh,2.4vw));width:26px;height:26px;margin-top:-13px;overflow:visible;scale:0;rotate:-180deg;transition:scale .6s cubic-bezier(.2,.9,.25,1),rotate .8s cubic-bezier(.2,.9,.25,1);--shade:var(--metal)}
+.row6 .on6{grid-column:1;font-size:17px}.row6 .by{grid-column:2;grid-row:1/3;text-align:right;font-size:17px;line-height:1.35}.row6 .by em{display:block;font-style:normal;color:var(--small)}
+.row6 .pic{display:none}.row6 .pic i{color:#fbecd0}
+.row6.on b{translate:40px 0}.row6.on .mk{scale:1;rotate:0deg}
+.arch{position:absolute;right:calc(var(--pad) + 10px);bottom:var(--pad);width:29vw;height:56vh;overflow:hidden;border-radius:50% 50% 0 0/30% 30% 0 0;border:2px solid #17110f;outline:1px solid #17110f;outline-offset:7px;pointer-events:none}
+.pane{position:absolute;inset:0;--metal:#ffd98c;color:#fbecd0}
+.pane svg,.pane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pane svg{fill:none;stroke:var(--metal);stroke-width:.4;opacity:.7}
+.pane i{position:absolute;inset:0;display:grid;place-items:center;font:normal 26vh/1 var(--arabic)}
 
 /* 2 languages and tools */
 .skills button{display:block;line-height:inherit;white-space:nowrap;transition:color .2s}
@@ -105,7 +130,7 @@ footer .mark{color:var(--metal)}footer [hidden]{display:inline;visibility:hidden
 
 /* menu: two lines that open a full screen. star.js holds its red (MENU_RED). */
 .burger{position:absolute;right:calc(var(--pad) - 11px);top:calc(var(--pad) - 14px);z-index:7;width:62px;height:56px;color:#fbecd0}
-.stage[data-near="4"] .burger,.burger[aria-expanded=true]{color:#1c120d}
+.stage[data-near="4"] .burger,.stage[data-near="6"] .burger,.burger[aria-expanded=true]{color:#1c120d}
 .burger i{position:absolute;left:11px;width:40px;height:2.5px;background:currentColor;transition:transform .6s cubic-bezier(.2,.9,.25,1),background .3s}
 .burger i:first-child{top:21px}.burger i:last-child{top:32px;transform:scaleX(.62);transform-origin:100% 50%}
 .burger:hover i:last-child{transform:none}
@@ -138,8 +163,11 @@ footer .mark{color:var(--metal)}footer [hidden]{display:inline;visibility:hidden
   .bl{bottom:calc(var(--pad) + 58px);right:var(--pad);font-size:17px}.bl p{max-width:none}
   .br{left:var(--pad);justify-content:space-between;gap:10px;font-size:15px}
   .projects{grid-template-columns:none;justify-content:normal;gap:14px;right:var(--pad)}
-  .projects.many{right:calc(var(--pad) - 12px);bottom:38px;grid-template-rows:repeat(3,auto);grid-auto-columns:100%;column-gap:24px}.more{bottom:2px}
-  .project{display:grid;grid-template-columns:38% minmax(0,1fr);gap:16px;align-items:center}.pic{height:13.5vh}.txt{margin:0}
+  .project{display:grid;grid-template-columns:38% minmax(0,1fr);gap:16px;align-items:center}.pic{height:11.6vh}.txt{margin:0}
+  .more{right:var(--pad);bottom:8px}.projects{bottom:66px}
+  .back{left:8px;top:6px}.scroll{inset:62px 0 0;padding:24vh 0 10vh}.listhead{font-size:13vw;padding:0 var(--pad)}
+  .rows{width:auto;margin:20px var(--pad) 0}.row6{grid-template-columns:30vw minmax(0,1fr);gap:0 16px;padding:16px 0}.row6 .pic{display:block;grid-row:1/4;height:12vh;--metal:#ffd98c;color:#fbecd0}
+  .row6 b{font-size:7.4vw}.row6 .on6,.row6 .by{grid-column:2;grid-row:auto;text-align:left;font-size:16px}.row6 .by em{display:inline;margin-left:10px}.row6.on b{translate:none}.row6 .mk,.arch{display:none}
   .skills.left,.skills.right{top:41%;font-size:min(7vw,3.6vh)}.skills.right{right:calc(var(--pad) + 14px)}
   .skills.row{flex-wrap:wrap;gap:0 1.2em;font-size:21px}
   .midname{display:none}.mid{top:61%;width:88vw}.say{margin:0}.say b{font-size:28px}.say code{font-size:16px}

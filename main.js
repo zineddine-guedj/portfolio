@@ -27,31 +27,38 @@ $$('[data-t]').forEach(n => n.replaceChildren(...fill[n.dataset.t]()));
 }
 
 /* ---------- projects ---------- */
-const STAR = 'M-7-7H7V7H-7ZM0-9.9L9.9 0L0 9.9L-9.9 0Z';
-const shelf = $('#projects'), many = MY_PROJECTS.length > 3;
-shelf.style.setProperty('--n', MY_PROJECTS.length || 1); shelf.classList.toggle('many', many);
-shelf.append(...MY_PROJECTS.map((p, i) => {
-  const card = p.link ? el('a', null, { href: p.link, target: '_blank', rel: 'noopener' }) : el('div'), pic = el('span', null, { class: 'pic' });
-  card.className = 'project';
-  if (p.image) pic.append(el('img', null, { src: p.image, alt: p.name }));
-  else {
-    let d = ''; for (let y = 0; y < 5; y++) for (let x = 0; x < 9; x++) d += `<path d="${STAR}" transform="translate(${x * 19.8} ${y * 19.8})"/>`;
-    pic.innerHTML = `<svg viewBox="4 2 150 74" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${d}</svg>`;
-    pic.append(el('i', String(i + 1).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]), { lang: 'ar', 'aria-hidden': 'true' }));
-  }
-  const t = el('span', null, { class: 'txt' }); t.append(el('b', p.name)); if (p.kind) t.append(el('small', p.kind)); t.append(p.about); card.append(pic, t);
-  card.addEventListener('pointerenter', () => tap(i % 3 - 1 || 1));
+const STAR = 'M-7-7H7V7H-7ZM0-9.9L9.9 0L0 9.9L-9.9 0Z', NUM = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+/* a project's picture, or a tile pattern with its number until there is one */
+function picture(box, p, i, tallBox) {
+  if (p.image) { box.append(el('img', null, { src: p.image, alt: box.ariaHidden ? '' : p.name, loading: 'lazy' })); return box; }
+  const [cols, rows] = tallBox ? [6, 9] : [9, 5]; let d = ''; for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) d += `<path d="${STAR}" transform="translate(${x * 19.8} ${y * 19.8})"/>`;
+  box.innerHTML = `<svg viewBox="4 2 ${cols * 19.8 - 24} ${rows * 19.8 - 24}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${d}</svg>`;
+  box.append(el('i', NUM(i + 1), { lang: 'ar', 'aria-hidden': 'true' })); return box;
+}
+const holder = (p, cls) => p.link ? el('a', null, { href: p.link, target: '_blank', rel: 'noopener', class: cls }) : el('div', null, { class: cls });
+const shelf = $('#projects'); shelf.style.setProperty('--n', Math.min(3, MY_PROJECTS.length) || 1);
+shelf.append(...MY_PROJECTS.slice(0, 3).map((p, i) => {
+  const card = holder(p, 'project'), t = el('span', null, { class: 'txt' }); t.append(el('b', p.name)); if (p.kind) t.append(el('small', p.kind)); t.append(p.about); card.append(picture(el('span', null, { class: 'pic' }), p, i), t);
+  card.addEventListener('pointerenter', () => tap(i - 1 || 1));
   return card;
 }));
-/* more than three: the cards become a row that slides sideways */
-if (many) {
-  const bar = el('div', null, { class: 'more' }), turn = [-1, 1].map(d => {
-    const b = el('button', null, { type: 'button', 'aria-label': d < 0 ? 'Previous projects' : 'More projects' });
-    b.innerHTML = `<svg viewBox="0 0 32 16" aria-hidden="true"><path d="${d < 0 ? 'M31 8H2M9 1L2 8l7 7' : 'M1 8h29M23 1l7 7-7 7'}"/></svg>`;
-    b.onclick = () => shelf.scrollBy({ left: d * (shelf.clientWidth - 24), behavior: still.matches ? 'auto' : 'smooth' }); return b;
-  });
-  const ends = () => { turn[0].disabled = shelf.scrollLeft < 4; turn[1].disabled = shelf.scrollLeft > shelf.scrollWidth - shelf.clientWidth - 4; };
-  bar.append(...turn); shelf.after(bar); shelf.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); requestAnimationFrame(ends);
+
+/* ---------- all projects ---------- */
+const PANES = ['#a33a1d', '#12655f', '#1f4590', '#b57414'], archBox = $('#arch'), list = $('#list'); let shown = -1;
+$('.rows').append(...MY_PROJECTS.map((p, i) => {
+  const li = el('li'), row = holder(p, 'row6'), by = el('span', p.tools || '', { class: 'by' }); if (p.year) by.append(el('em', p.year));
+  const pic = picture(el('span', null, { class: 'pic' }), p, i); pic.style.background = PANES[i % 4];
+  row.insertAdjacentHTML('beforeend', '<svg class="mk" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#star"/></svg>'); row.append(pic, el('b', p.name), el('span', p.about, { class: 'on6' }), by);
+  li.append(row); row.addEventListener('pointerenter', () => peek(i)); row.addEventListener('focus', () => peek(i)); return li;
+}));
+const rows6 = $$('.row6');
+/* the arch shows the row you point at; each new picture opens through a star */
+function peek(i) {
+  if (i === shown || !MY_PROJECTS[i]) return; shown = i; rows6.forEach((x, n) => x.classList.toggle('on', n === i));
+  const pane = picture(el('div', null, { class: 'pane', 'aria-hidden': 'true' }), MY_PROJECTS[i], i, true); pane.style.background = PANES[i % 4]; archBox.append(pane);
+  const old = [...archBox.children].slice(0, -1), cut = (r, a) => `polygon(${KHATAM.map(([x, y]) => `${(50 + (x * Math.cos(a) - y * Math.sin(a)) * r).toFixed(1)}% ${(50 + (x * Math.sin(a) + y * Math.cos(a)) * r * .75).toFixed(1)}%`).join()})`;
+  if (still.matches || !old.length || !pane.animate) return old.forEach(n => n.remove());
+  pane.animate({ clipPath: [cut(0, -1), cut(125, 0)] }, { duration: 750, easing: 'cubic-bezier(.3,.8,.3,1)' }).onfinish = () => old.forEach(n => n.remove()); tap(i % 2 ? .7 : -.7);
 }
 
 /* ---------- languages and tools: each one says the name in its own words ---------- */
@@ -112,15 +119,16 @@ const WIDE = [
   { x: 0, y: .6, s: .088, up: 1.3, stem: 2.2, ring: 1.42, web: 0, thread: .78, fan: .8 },
   { x: .38, y: .14, s: .245, up: 1.34, stem: 2.2, ring: 1.4, web: .2, thread: .95, fan: .85, open: .4 },
   { x: .54, y: 0, s: .33, ring: 1.34, web: .3, thread: .72, open: .6, free: 1, needle: 1 },
-  { x: 0, y: .9, s: .27, stem: 3.05, ring: 1.45, web: .25, thread: .8, open: .5 }].map(p => ({ ...F, ...p }));
+  { x: 0, y: .9, s: .27, stem: 3.05, ring: 1.45, web: .25, thread: .8, open: .5 },
+  { x: .62, y: .56, s: .098, ring: 1.4, web: .15, thread: .85, fan: .5, open: .3 }].map(p => ({ ...F, ...p }));
 const TALL = [
   { y: .4, s: .14, stem: 3.1, ring: 1.24 }, { y: .5, s: .088, ring: 1.26, thread: .5 }, { y: .8, s: .046 },
-  { x: 0, y: -.16, s: .13, stem: 1.9 }, { x: .2, y: -.42, s: .165 }, { y: .98, s: .15, stem: 2.6 }].map((p, i) => ({ ...WIDE[i], ...p }));
+  { x: 0, y: -.16, s: .13, stem: 1.9 }, { x: .2, y: -.42, s: .165 }, { y: .98, s: .15, stem: 2.6 }, { x: 0, y: .62, s: .07 }].map((p, i) => ({ ...WIDE[i], ...p }));
 
 /* ---------- layout, measured once per resize ---------- */
 const cv = $('#scene'), c = cv.getContext('2d'), stage = $('#stage'), hero = $('#hero'), word = hero.firstChild, secs = $$('.s');
 const ch = $$('.ch', word), sup = $('.sup', word), ini = $('.ini', word), small = [...sup.children], ends = $$('.tl,.tr,.bl,.br');
-const items = [[], '.project,.more', '.skills button,.midname,.say', '.layers button,.note', '.talk,.contact li', '.work>*,.art>*,footer>*'].map((q, i) => i ? $$(q, secs[i]) : []);
+const items = [[], '.project,.more', '.skills button,.midname,.say', '.layers button,.note', '.talk,.contact li', '.work>*,.art>*,footer>*', '.back,.listhead,.rows li,.arch'].map((q, i) => i ? $$(q, secs[i]) : []);
 items.flat().forEach(n => n.classList.add('item'));
 let W = 0, H = 0, D = 1, tall = false, span = 1, M = {}, marks = [];
 function size() {
@@ -130,7 +138,7 @@ function size() {
   M = { w: word.offsetWidth, k: .42, x: sup.offsetLeft + small[0].offsetLeft, y: sup.offsetTop + sup.offsetHeight * .5 - ini.offsetHeight * .5, i: ini.offsetWidth };
   marks = $$('#contact li').map(li => { const a = li.firstChild; return [$('#contact').offsetLeft + li.offsetLeft + a.offsetWidth, $('#contact').offsetTop + li.offsetTop + a.offsetHeight / 2 - (tall ? 0 : $('#contact').offsetHeight * .46)]; });
   mc.width = cv.width; mc.height = cv.height;
-  if (finger && active >= 0) scrollTo({ top: (jump ? jump.b : active) / 5 * span, behavior: 'instant' });
+  if (finger && active >= 0) scrollTo({ top: (away ? 1 : jump ? jump.b : active) / 5 * span, behavior: 'instant' });
   frame(true);
 }
 /* only touch the page when a value really changes */
@@ -151,14 +159,14 @@ function look(n) {
 }
 function fold(on, back) {
   if (pick || jump || on === open) return; open = on;
-  if (on) { timers.forEach(clearTimeout); layer = 2; view = { a: active, b: active, t: 1 }; look(active); stage.dataset.menu = ''; }
+  if (on) { timers.forEach(clearTimeout); layer = 2; const at = away ? 1 : active; view = { a: at, b: at, t: 1 }; look(at); stage.dataset.menu = ''; }
   else { arrive = performance.now() + 100; delete stage.dataset.menu; if (active === 3) enter(3); if (back) burger.focus(); }
-  shell(); if (on) { menu._v = true; menu.style.visibility = 'visible'; } if (on) links[active].focus({ preventScroll: true, focusVisible: false });
+  shell(); if (on) { menu._v = true; menu.style.visibility = 'visible'; } if (on) links[away ? 1 : active].focus({ preventScroll: true, focusVisible: false });
   if (still.matches) frame(true);
 }
 function shell() { burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Menu'); links.forEach((b, i) => b.setAttribute('aria-current', i === active)); $('#ticks').inert = open; }
 function choose(n) {
-  if (pick || !open) return; look(n); open = false; view = { a: n, b: n, t: 1 }; const calm = still.matches;
+  if (pick || !open) return; look(n); open = false; view = { a: n, b: n, t: 1 }; const calm = still.matches; if (away) { away = false; note('section-' + n); }
   if (!calm) pick = { n, t: 0 }; else delete stage.dataset.menu;
   scrollTo({ top: n / 5 * span, behavior: 'instant' }); cur = n; arrive = performance.now() + 560; if (!n) t0 = performance.now() + 420; if (active === n) enter(n);
   shell(); burger.focus({ preventScroll: true, focusVisible: false }); if (calm) frame(true);
@@ -167,11 +175,28 @@ burger.onclick = () => { if (jump) jump.menu = true; else fold(!open); };
 for (const n of ['wheel', 'touchmove']) menu.addEventListener(n, e => e.preventDefault(), { passive: false });
 addEventListener('keydown', e => {
   if (!open) return; const i = links.indexOf(document.activeElement), k = { ArrowDown: 1, ArrowUp: -1 }[e.key];
-  if (e.key === 'Escape') fold(false, true); else if (k) { e.preventDefault(); links[(i + k + 6) % 6].focus(); } else if (e.key === 'PageDown' || e.key === 'PageUp' || e.key === 'Home' || e.key === 'End') e.preventDefault();
+  if (e.key === 'Escape') { e.preventDefault(); fold(false, true); } else if (k) { e.preventDefault(); links[(i + k + 6) % 6].focus(); } else if (e.key === 'PageDown' || e.key === 'PageUp' || e.key === 'Home' || e.key === 'End') e.preventDefault();
   else if (e.key === 'Tab') { const end = e.shiftKey ? burger : links[5], first = e.shiftKey ? links[5] : burger; if (document.activeElement === end) { e.preventDefault(); first.focus(); } }
 });
+/* the all-projects page is a seventh scene, reached only by its link */
+let away = false;
+const note = h => { try { history.replaceState(null, '', '#' + h); } catch (e) { /* the page still works without the address */ } };
+function openList(first) {
+  if (away || open || pick || jump) return; away = true; list.scrollTop = 0; peek(0); arrive = -1e9;
+  if (!first && !still.matches) { jump = { a: active, b: 6, t: 0, time: 1.5 }; tap(); }
+  if (first !== true) { frame(true); setTimeout(() => { if (away) $('.listhead').focus({ preventScroll: true }); }, still.matches ? 0 : 1200); }
+}
+function closeList() {
+  if (!away || open || pick || jump) return; away = false; note('section-projects'); scrollTo({ top: span / 5, behavior: 'instant' }); cur = 1;
+  if (!still.matches) { jump = { a: 6, b: 1, t: 0, time: 1.5 }; tap(-1); } frame(true); setTimeout(() => $('#more').focus({ preventScroll: true, focusVisible: false }), still.matches ? 0 : 1200);
+}
+$('#more').addEventListener('click', e => { e.preventDefault(); if (away || open || pick || jump) return; try { history.pushState(null, '', '#all-projects'); } catch (x) { /* as above */ } openList(); });
+$('#back').onclick = closeList;
+for (const n of ['popstate', 'hashchange']) addEventListener(n, () => { if (location.hash === '#all-projects') openList(); else if (away) closeList(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && away && !open && !e.defaultPrevented) closeList(); });
+
 function go(n) {
-  if (open || pick) return; if (jump) { jump.next = n; return; }
+  if (open || pick || away) return; if (jump) { jump.next = n; return; }
   const top = n / 5 * span, far = Math.abs(n - active) > 1, timed = far || finger;
   if (timed && n !== active && !still.matches) { jump = { a: active, b: n, t: 0, time: far ? 1.5 : 1.2 }; tap(finger && n < active ? -1 : 1); }
   scrollTo({ top, behavior: still.matches || timed ? 'instant' : 'smooth' });
@@ -191,6 +216,7 @@ function frame(now) {
     eh = i === 0 ? t : k === 0 ? 1 - t : i === 1 ? 1 + t : k === 1 ? 2 - t : 3;
     if (jump.t >= 1) { const { next, menu } = jump; jump = null; if (menu) setTimeout(() => fold(true)); else if (next != null) setTimeout(() => go(next)); }
   }
+  if (away && !jump) { i = 1; k = 6; t = 1; eh = 3; }
   const leap = Math.abs(k - i) > 1, veil = leap && (i === 0 || k === 0) ? 1 - smooth(.3, .75, eh) : 1, e = lerp(i, k, t), age = calm ? 9 : (clock - t0) / 1000;
 
   /* scenes: items arrive one after another, and leave together */
@@ -217,8 +243,8 @@ function frame(now) {
 
   /* figure, colours and physics */
   const set = tall ? TALL : WIDE, A = set[i], B = set[k], f = {}; for (const z in A) f[z] = lerp(A[z], B[z], t);
-  const col = TILES[i].map((v, z) => mix(v, TILES[k][z], t)), X = W / 2 * (1 + f.x), Y = H / 2 * (1 - f.y), U = f.s * H;
-  const [px, py] = marks[aim] || [0, 0], want = Math.atan2(px - X, Y - py);
+  const col = TILES[i].map((v, z) => mix(v, TILES[k][z], t)), X = W / 2 * (1 + f.x), Y0 = H / 2 * (1 - f.y), U = f.s * H, slide = tall ? list.scrollTop * (k === 6 ? t : i === 6 ? 1 - t : 0) : 0;
+  const Y = Y0 - slide, [px, py] = marks[aim] || [0, 0], want = Math.atan2(px - X, Y - py);
   if (!calm) {
     const aimB = layer ? 1 : 0; build = clamp(build + Math.sign(aimB - build) * dt / (aimB ? 1.7 : .7)); if (Math.abs(aimB - build) < .001) build = aimB;
     pace += ((active === 3 && layer < 2 ? 0 : 1) - pace) * ease; sim += dt * pace; grow = Math.max(grow, clamp((age - .1) / 1.9));
@@ -267,20 +293,21 @@ for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { drag
 /* touch: one swipe moves one section, and the change then plays at its own pace. A sideways drag still spins the star. */
 let swipe = null;
 function step(d) {
+  if (away) return;
   const n = (jump ? jump.b : active) + d;
   if (n < 0 || n > 5 || (jump && jump.t < .6)) return;
   drag = null; stage.classList.remove('grab'); go(n);
 }
-stage.addEventListener('touchstart', e => { finger = true; const p = e.touches[0]; swipe = e.touches.length > 1 || open || pick ? null : { x: p.clientX, y: p.clientY, axis: '', done: false, row: !!e.target.closest?.('.many') }; }, { passive: true });
+stage.addEventListener('touchstart', e => { finger = true; const p = e.touches[0]; swipe = e.touches.length > 1 || open || pick || away ? null : { x: p.clientX, y: p.clientY, axis: '', done: false }; }, { passive: true });
 stage.addEventListener('touchmove', e => {
   if (!swipe) return; const p = e.touches[0], dx = p.clientX - swipe.x, dy = p.clientY - swipe.y;
   if (!swipe.axis && Math.hypot(dx, dy) > 8) swipe.axis = Math.abs(dy) >= Math.abs(dx) ? 'y' : 'x';
-  /* a sideways swipe on a long row of projects slides that row */
-  if (e.cancelable && !(swipe.row && swipe.axis !== 'y')) e.preventDefault(); if (swipe.done) return;
+  if (e.cancelable) e.preventDefault(); if (swipe.done) return;
   if (swipe.axis === 'y' && Math.abs(dy) > 32) { swipe.done = true; step(dy < 0 ? 1 : -1); }
 }, { passive: false });
 addEventListener('wheel', () => (finger = false), { passive: true });
 let wide = 0; addEventListener('resize', () => { /* phones resize while the address bar hides: keep the layout steady */ if (innerWidth !== wide || Math.abs(innerHeight - H) > 120 || matchMedia('(hover:hover)').matches) { wide = innerWidth; size(); } });
+if (location.hash === '#all-projects') openList(true);
 size(); document.fonts?.ready.then(size);
 if (still.matches) addEventListener('scroll', () => frame(true), { passive: true });
 (function loop() { if (!document.hidden && !still.matches) frame(); requestAnimationFrame(loop); })();

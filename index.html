@@ -28,6 +28,7 @@
   <section class="s s1" data-scene="1" aria-label="Projects">
     <h2 class="sr">Projects</h2>
     <div class="projects" id="projects"></div>
+    <p class="more"><a href="#all-projects" id="more">View more<svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#star"/></svg></a></p>
   </section>
 
   <section class="s s2" data-scene="2" aria-label="Languages and tools">
@@ -66,6 +67,16 @@
       <p class="under">Three languages</p>
     </div>
     <footer><a id="foot-email"></a><svg class="mark" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#star"/></svg><a id="foot-github"></a></footer>
+  </section>
+
+  <!-- The all-projects page: opens from "View more", or directly with #all-projects in the address -->
+  <section class="s s6" data-scene="6" aria-label="All projects">
+    <button type="button" class="back" id="back"><i aria-hidden="true"></i>Back</button>
+    <div class="scroll" id="list">
+      <h2 class="listhead" tabindex="-1">All projects</h2>
+      <ol class="rows"></ol>
+    </div>
+    <div class="arch" id="arch" aria-hidden="true"></div>
   </section>
 
   <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>

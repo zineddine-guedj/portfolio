@@ -27,13 +27,14 @@ The fonts (Macondo, Reem Kufi, Caudex, GFS Neohellenic) load from Google Fonts, 
 - Mouse and trackpad: the change follows the scroll. Touch: one swipe moves one section and the change plays on a timer (`step`, `go` and `jump` in `main.js`), whatever the swipe's speed or length.
 - One star is drawn on a 2D canvas and changes shape between sections. The next colour opens through an eight-pointed star.
 - Sections: Home (clay), Projects (green), Tools (cobalt), Demo (clay), Contact (honey), Work (clay).
+- All-projects page: a seventh scene (index 6), reached only from "View more" or `#all-projects`, not by scrolling. `openList` and `closeList` in `main.js`; its list scrolls on its own.
 - The menu has its own canvas. The star flies from the page into the menu, then into the chosen section.
 - `prefers-reduced-motion` is respected: keep that working.
 
 ## Still to do
-- `MY_PROJECTS` in `content.js`: the three are placeholders. Any number works; more than three slide sideways.
+- `MY_PROJECTS` in `content.js`: the three are placeholders. Any number works: the first three show in the Projects section, all of them on the all-projects page.
 - Last section: `PROJECTS` in `content.js` holds three kinds of work (Brand, Shop, App), still samples.
 - French and Arabic versions: the site is in English only.
 
 ## After a change
-Check a computer size (1440x900) and a phone size (390x844): all six sections, the menu opening, hovering and choosing.
+Check a computer size (1440x900) and a phone size (390x844): all six sections, the all-projects page, the menu opening, hovering and choosing.

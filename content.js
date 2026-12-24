@@ -8,14 +8,15 @@ const ME = {
 /* The menu, one word per section */
 const MENU = ['Home', 'Projects', 'Tools', 'Demo', 'Contact', 'Work'];
 
-/* Your projects, in the order they appear. Copy a line to add one, delete a line to remove one.
-   Up to three show at once; with more, visitors slide sideways.
-   kind: 'Client work', 'Personal project' or 'School project', or '' to show nothing.
+/* Your projects. The first three show in the Projects section; all of them show on the "View more" page.
+   Copy a line to add one, delete a line to remove one.
+   kind: 'Client work', 'Personal project' or 'School project', or '' to show nothing. It shows in the Projects section.
+   tools, year: shown on the "View more" page.
    image: a picture file in this folder, such as 'shop.jpg'. link: the full web address. */
 const MY_PROJECTS = [
-  { name: 'Project one', kind: '', about: 'Name, picture and link to come', image: '', link: '' },
-  { name: 'Project two', kind: '', about: 'Name, picture and link to come', image: '', link: '' },
-  { name: 'Project three', kind: '', about: 'Name, picture and link to come', image: '', link: '' }
+  { name: 'Project one', kind: '', about: 'Name, picture and link to come', tools: 'Tools used', year: 'Year', image: '', link: '' },
+  { name: 'Project two', kind: '', about: 'Name, picture and link to come', tools: 'Tools used', year: 'Year', image: '', link: '' },
+  { name: 'Project three', kind: '', about: 'Name, picture and link to come', tools: 'Tools used', year: 'Year', image: '', link: '' }
 ];
 
 /* Contact. These also fill the footer. Leave the quotes empty to hide a line. */

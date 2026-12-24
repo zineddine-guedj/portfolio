@@ -8,12 +8,12 @@ const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const mix = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
 const css = (c, a = 1) => `rgba(${c.map(Math.round).join()},${a})`;
 
-/* One ground per scene: middle glow, main colour, edge */
+/* One ground per scene: middle glow, main colour, edge. The seventh is the all-projects page. */
 const CLAY = ['#c0512a', '#a33a1d', '#7c2611'];
-const GROUND = [CLAY, ['#1d8f8a', '#12655f', '#0a4541'], ['#3462ba', '#1f4590', '#132d64'], CLAY, ['#f3c267', '#e2a53c', '#cc8a26'], CLAY].map(g => g.map(rgb));
+const GROUND = [CLAY, ['#1d8f8a', '#12655f', '#0a4541'], ['#3462ba', '#1f4590', '#132d64'], CLAY, ['#f3c267', '#e2a53c', '#cc8a26'], CLAY, ['#fff7e4', '#fbecd0', '#efd8ae']].map(g => g.map(rgb));
 /* Tile colours per scene, so the star always stands clear of its ground: light, dark, warm, cool, line */
 const ON_CLAY = ['#fbecd0', '#17110f', '#eeb44c', '#1d8f8a', '#ffd98c'];
-const TILES = [ON_CLAY, ['#fbecd0', '#0c1f1d', '#eeb44c', '#c9522a', '#ffd98c'], ['#fbecd0', '#0b1631', '#eeb44c', '#c9522a', '#ffd98c'], ON_CLAY, ['#fdf1da', '#1c120d', '#a33a1d', '#12655f', '#5a1c0b'], ON_CLAY].map(g => g.map(rgb));
+const TILES = [ON_CLAY, ['#fbecd0', '#0c1f1d', '#eeb44c', '#c9522a', '#ffd98c'], ['#fbecd0', '#0b1631', '#eeb44c', '#c9522a', '#ffd98c'], ON_CLAY, ['#fdf1da', '#1c120d', '#a33a1d', '#12655f', '#5a1c0b'], ON_CLAY, ['#e2a53c', '#17110f', '#a33a1d', '#12655f', '#7c2611']].map(g => g.map(rgb));
 
 /* The menu's own red: glow, main, edge */
 const MENU_RED = ['#f59d8f', '#ea776b', '#d75c52'].map(rgb);

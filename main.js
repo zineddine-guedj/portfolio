@@ -223,7 +223,7 @@ function frame(now) {
   secs.forEach((s, n) => {
     const d = n ? (n === i ? t : n === k ? t - 1 : 9) : eh, a = Math.abs(d), on = a < .5 && !open, seen = n ? a < .47 : d < 1.6;
     if (s._v !== seen) { s._v = seen; s.style.visibility = seen ? 'visible' : 'hidden'; }
-    if (s.inert === on) { s.inert = !on; s.toggleAttribute('data-on', on); }
+    if (s._on !== on) { s._on = on; s.inert = !on; s.toggleAttribute('data-on', on); }
     if (!n) { const o = 1 - smooth(.04, .26, d); ends.forEach((x, k) => { const q = expo(clamp((age - .9 - k * .1) / 1.1)); put(x, o * q, `translate3d(0,${((1 - q) * 24 - d * 40).toFixed(1)}px,0)`); }); return; }
     if (!seen) return; const N = items[n].length, v = clamp((.47 - a) / .33);
     items[n].forEach((x, k) => { const q = d < 0 ? clamp(v * 1.7 - .7 * k / Math.max(1, N - 1)) : v, z = q * q * (3 - 2 * q) * (calm ? 1 : expo(clamp((clock - arrive) / 1000 / .9 - k * .045))); put(x, z, `translate3d(0,${((1 - z) * (d <= 0 ? 54 : -38)).toFixed(1)}px,0)`); });

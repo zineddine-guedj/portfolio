@@ -12,14 +12,14 @@ const MENU = ['Home', 'Projects', 'Tools', 'Demo', 'Contact', 'Work'];
    Copy a line to add one, delete a line to remove one.
    kind: 'Client work', 'Personal project' or 'School project', or '' to show nothing. It shows in the Projects section.
    tools, year: shown on the "View more" page.
-   image: a picture file in this folder, such as 'shop.jpg'. link: the full web address. */
+   image: a picture in the assets folder, such as 'assets/shop.jpg'. link: the full web address. */
 const MY_PROJECTS = [
-  { name: 'Sodam Pastry', kind: 'Client work', about: 'Website for a home-based pastry', tools: 'HTML, CSS, JavaScript', year: '2026', image: 'sodam-pastry-project.png', link: 'https://sodampastry.vercel.app' },
-  { name: 'Elegancia', kind: 'Client work', about: 'A shop for T-shirts and hoodies', tools: 'Next.js, React, TypeScript', year: '2026', image: 'elegancia.png', link: 'https://elegancia-off.vercel.app' },
-  { name: 'The Nest', kind: 'Demo', about: 'A menswear shop in Algiers', tools: 'React, TypeScript', year: '2026', image: 'the-nest.png', link: 'https://the-nest-jet-one.vercel.app' },
-  { name: 'Caba Class Original', kind: 'Client work', about: 'A clothing shop', tools: 'Node.js, React', year: '2026', image: 'caba-class.png', link: 'https://caba-class.vercel.app' },
-  { name: 'Elbahdja Jewels', kind: 'Client work', about: 'A full shop of elbahdja', tools: 'Node.js, React, TypeScript', year: '2026', image: 'el-bahdja.jpg', link: 'https://elbahdja-jewels.vercel.app' },
-  { name: 'Churros Setif', kind: 'Client work', about: 'Menu for Churros', tools: 'Node.js, React, TypeScript', year: '2026', image: 'churros-setif.jpg', link: 'https://churros-setif.vercel.app' }
+  { name: 'Sodam Pastry', kind: 'Client work', about: 'Website for a home-based pastry', tools: 'HTML, CSS, JavaScript', year: '2026', image: 'assets/sodam-pastry-project.png', link: 'https://sodampastry.vercel.app' },
+  { name: 'Elegancia', kind: 'Client work', about: 'A shop for T-shirts and hoodies', tools: 'Next.js, React, TypeScript', year: '2026', image: 'assets/elegancia.png', link: 'https://elegancia-off.vercel.app' },
+  { name: 'The Nest', kind: 'Demo', about: 'A menswear shop in Algiers', tools: 'React, TypeScript', year: '2026', image: 'assets/the-nest.png', link: 'https://the-nest-jet-one.vercel.app' },
+  { name: 'Caba Class Original', kind: 'Client work', about: 'A clothing shop', tools: 'Node.js, React', year: '2026', image: 'assets/caba-class.png', link: 'https://caba-class.vercel.app' },
+  { name: 'Elbahdja Jewels', kind: 'Client work', about: 'A full shop of elbahdja', tools: 'Node.js, React, TypeScript', year: '2026', image: 'assets/el-bahdja.jpg', link: 'https://elbahdja-jewels.vercel.app' },
+  { name: 'Churros Setif', kind: 'Client work', about: 'Menu for Churros', tools: 'Node.js, React, TypeScript', year: '2026', image: 'assets/churros-setif.jpg', link: 'https://churros-setif.vercel.app' }
 ];
   
 /* Contact. These also fill the footer. Leave the quotes empty to hide a line. */

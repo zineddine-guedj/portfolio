@@ -15,6 +15,7 @@ const MENU = ['Home', 'Projects', 'Tools', 'Demo', 'Contact', 'Work'];
    image: a picture in the assets folder, such as 'assets/shop.jpg'. link: the full web address. */
 const MY_PROJECTS = [
   { name: 'Sodam Pastry', kind: 'Client Work', about: 'Website for a home-based pastry', tools: 'HTML, CSS, JavaScript', year: '2026', image: 'assets/sodam-pastry-project.png', link: 'https://sodam-pastry.pages.dev' },
+  { name: 'Kiddie', kind: 'Demo (front-end only)', about: 'Handmade clothes for children', tools: 'React, TypeScript', year: '2027', image: 'assets/kiddie.png', link: 'https://kiddie-fashionkids.vercel.app' },
   { name: 'Elegancia', kind: 'Client work', about: 'A shop for T-shirts and hoodies', tools: 'Next.js, React, TypeScript', year: '2026', image: 'assets/elegancia.png', link: 'https://elegancia-off.vercel.app' },
   { name: 'The Nest', kind: 'Client work', about: 'A menswear shop in Algiers', tools: 'React, TypeScript', year: '2026', image: 'assets/the-nest.png', link: 'https://the-nest-jet-one.vercel.app' },
   { name: 'Caba Class Original', kind: 'Client work', about: 'A clothing shop', tools: 'Node.js, React', year: '2026', image: 'assets/caba-class.png', link: 'https://caba-class.vercel.app' },
